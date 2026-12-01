@@ -5,24 +5,24 @@
 class NeoCowsay < Formula
   desc "Fast, funny, everyone wanted? new cowsay!!"
   homepage "https://github.com/Code-Hex/Neo-cowsay"
-  version "2.1.0"
+  version "2.1.1"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/Code-Hex/Neo-cowsay/releases/download/v2.1.0/cowsay_2.1.0_macOS_x86_64.tar.gz"
-      sha256 "43c189402f3584e7d5ed1e292a3aee4059e25ccca69affc406d8509bd3b53ddf"
+      url "https://github.com/Code-Hex/Neo-cowsay/releases/download/v2.1.1/cowsay_2.1.1_macOS_x86_64.tar.gz"
+      sha256 "101e828ac68320d45c124ed0e803dbf3d2f6aea2acd89ff3168d3c6e9a11eb3c"
 
-      def install
+      define_method(:install) do
         bin.install "cowsay"
         bin.install "cowthink"
         man1.install Dir["doc/cowsay.1"]
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/Code-Hex/Neo-cowsay/releases/download/v2.1.0/cowsay_2.1.0_macOS_arm64.tar.gz"
-      sha256 "fa21b2b7684c8aa4faaea60224b7e743104afb3f7e466c49e1d24ad6052f0848"
+      url "https://github.com/Code-Hex/Neo-cowsay/releases/download/v2.1.1/cowsay_2.1.1_macOS_arm64.tar.gz"
+      sha256 "2b6fa4bf7c3e7f6174a831d1b9ac99af61f75146941dbcacb5f37f0f9f789596"
 
-      def install
+      define_method(:install) do
         bin.install "cowsay"
         bin.install "cowthink"
         man1.install Dir["doc/cowsay.1"]
@@ -31,21 +31,19 @@ class NeoCowsay < Formula
   end
 
   on_linux do
-    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Code-Hex/Neo-cowsay/releases/download/v2.1.0/cowsay_2.1.0_Linux_arm64.tar.gz"
-      sha256 "7142e857b04c45ef696c90b46ae561be471ac5a70aea04102e9cedab4a51c77c"
-
-      def install
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/Code-Hex/Neo-cowsay/releases/download/v2.1.1/cowsay_2.1.1_Linux_x86_64.tar.gz"
+      sha256 "a8c12ee4b0c1ae52a76f7b58a734717f06bfd423a483a22f6dbb0efd44953d5e"
+      define_method(:install) do
         bin.install "cowsay"
         bin.install "cowthink"
         man1.install Dir["doc/cowsay.1"]
       end
     end
-    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Code-Hex/Neo-cowsay/releases/download/v2.1.0/cowsay_2.1.0_Linux_x86_64.tar.gz"
-      sha256 "345873505be806faf9e1357c0f576c7206aa07dfa55f40f6f6fa82c993abc6ba"
-
-      def install
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/Code-Hex/Neo-cowsay/releases/download/v2.1.1/cowsay_2.1.1_Linux_arm64.tar.gz"
+      sha256 "02efbd3ba66d1abec54701868623395a589e1cece9ba20a20ccc62b4043136e5"
+      define_method(:install) do
         bin.install "cowsay"
         bin.install "cowthink"
         man1.install Dir["doc/cowsay.1"]
